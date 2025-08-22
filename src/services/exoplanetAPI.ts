@@ -61,7 +61,7 @@ export class ExoplanetAPI {
         timeout: 10000
       });
 
-      const exoplanets: Exoplanet[] = response.data;
+      const exoplanets: Exoplanet[] = response.data as Exoplanet[];
       this.setCache(cacheKey, exoplanets);
       return exoplanets;
     } catch (error) {
@@ -115,7 +115,7 @@ export class ExoplanetAPI {
         timeout: 10000
       });
 
-      const results: Exoplanet[] = response.data;
+      const results: Exoplanet[] = response.data as Exoplanet[];
       this.setCache(cacheKey, results);
       return results;
     } catch (error) {
@@ -149,7 +149,7 @@ export class ExoplanetAPI {
         timeout: 10000
       });
 
-      const planet = response.data?.[0] || null;
+      const planet = (response.data as any)?.[0] || null;
       this.setCache(cacheKey, planet);
       return planet;
     } catch (error) {
